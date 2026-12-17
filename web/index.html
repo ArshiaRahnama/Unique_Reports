@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unique Reports</title>
+
+<style>
+  html,body{margin:0;padding:0;width:100vw;height:100vh;background:transparent;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100vw;height:100vh;border:0;background:transparent;pointer-events:none}
+</style>
+</head>
+<body>
+<iframe id="report-frame" src="report/index.html" title="Unique Reports"></iframe>
+<iframe id="ticket-frame" src="ticket/index.html" title="Unique Tickets"></iframe>
+<script>
+(function () {
+  var reportFrame = document.getElementById('report-frame');
+  var ticketFrame = document.getElementById('ticket-frame');
+
+  var PASSIVE = { refreshList: 1, refreshChat: 1, ping: 1, activeClosed: 1 };
+
+  function activate(frame, other) {
+    frame.style.pointerEvents = 'auto';
+    try {
+      frame.contentWindow.focus();
+      var d = frame.contentWindow.document;
+      if (d && d.body) d.body.focus();
+    } catch (e) {}
+    other.style.pointerEvents = 'none';
+  }
+  function release(frame) { frame.style.pointerEvents = 'none'; }
+
+  window.addEventListener('message', function (event) {
+    var data = event.data || {};
+    if (data._uniqueTicket) {
+      if (data.uticket === 'close') release(ticketFrame);
+      else if (data.uticket === 'open') activate(ticketFrame, reportFrame);
+    } else if (data._uniqueReport) {
+      if (data.action === 'hideAll') release(reportFrame);
+      else if (!PASSIVE[data.action]) activate(reportFrame, ticketFrame);
+    } else {
+      return;
+    }
+    [reportFrame, ticketFrame].forEach(function (f) {
+      if (f.contentWindow) f.contentWindow.postMessage(event.data, '*');
+    });
+  });
+})();
+</script>
+</body>
+</html>

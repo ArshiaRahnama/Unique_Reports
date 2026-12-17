@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Unique Tickets</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../theme/unique.css">
+<link rel="stylesheet" href="../theme/aurora.css">
+</head>
+<body>
+
+<div id="backdrop" class="backdrop hidden">
+  <div id="tablet" class="tablet">
+
+    <div class="tablet-bezel-top"><span class="cam-dot"></span></div>
+
+    <div class="tablet-screen">
+
+      <header class="topbar">
+        <div class="topbar-brand">
+          <span class="brand-icon">
+            <svg class="icon-svg icon-3d" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="ticketGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="var(--accent-2)"/><stop offset="100%" stop-color="var(--accent)"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#ticketGrad)" d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/>
+              <path stroke="#7a4e0f" stroke-width="1.6" stroke-dasharray="2 2" stroke-linecap="round" d="M13 6v12"/>
+            </svg>
+          </span>
+          <div>
+            <div class="brand-title">Unique Tickets</div>
+            <div id="brandSub" class="brand-sub"><span data-i18n>Player panel</span></div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="liveClock" class="clock"></span>
+          <button id="btnClose" class="icon-btn" title="Close" data-i18n-title="Close">✕</button>
+        </div>
+      </header>
+
+      <div class="body">
+
+        <aside class="sidebar">
+          <div class="sidebar-top">
+            <button id="btnNew" class="btn btn-accent btn-block"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span><span data-i18n>New ticket</span></span></button>
+          </div>
+
+          <div id="adminTabs" class="tabs hidden">
+            <button class="tab active" data-status="all"><span data-i18n>All</span></button>
+            <button class="tab" data-status="open"><span data-i18n>Open</span></button>
+            <button class="tab" data-status="in_progress"><span data-i18n>In progress</span></button>
+            <button class="tab" data-status="closed"><span data-i18n>Completed</span></button>
+            <button class="tab" data-mine="1"><span data-i18n>My tickets</span></button>
+          </div>
+
+          <div id="fromReportBox" class="from-report hidden">
+            <button id="btnFromReport" class="btn btn-ghost btn-block"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18"/><path d="M5 4h11l-2.5 4L16 12H5"/></svg><span><span data-i18n>Create a ticket from an open report</span></span></button>
+          </div>
+
+          <div id="ticketList" class="ticket-list"></div>
+        </aside>
+
+        <main class="detail">
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">
+              <svg class="icon-svg icon-3d" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path fill="url(#ticketGrad)" d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/>
+                <path stroke="#7a4e0f" stroke-width="1.6" stroke-dasharray="2 2" stroke-linecap="round" d="M13 6v12"/>
+              </svg>
+            </div>
+            <div><span data-i18n>Pick a ticket from the list, or create a new one.</span></div>
+          </div>
+
+          <div id="ticketView" class="ticket-view hidden">
+            <header class="detail-head">
+              <div class="detail-title-row">
+                <div class="detail-title">
+                  <span id="dTitle">-</span>
+                </div>
+                <div class="detail-badges">
+                  <span id="dPriority" class="badge">-</span>
+                  <span id="dStatus" class="badge">-</span>
+                </div>
+              </div>
+              <div class="detail-sub">
+                <span id="dId"></span>
+                <span id="dCategory"></span>
+                <span id="dCreator"></span>
+                <button id="dReportLink" class="chip chip-link hidden"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 14.5 14.5 9.5"/><path d="M11 6.5 12.6 4.9a3.5 3.5 0 1 1 5 5L16 11.4"/><path d="M13 17.5 11.4 19a3.5 3.5 0 1 1-5-5L8 12.6"/></svg><span id="dReportLinkText"><span data-i18n>View source report</span></span></button>
+              </div>
+              <div id="dClosedInfo" class="closed-info hidden"></div>
+
+              <div id="adminControls" class="admin-controls hidden">
+                <select id="statusSelect" class="select"></select>
+                <select id="prioritySelect" class="select"></select>
+                <button id="btnManagePlayers" class="btn btn-ghost"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 7-6s7 2.7 7 6"/><path d="M16 6.2a3 3 0 0 1 0 5.8"/><path d="M18.5 14c2.6.5 4.5 2.5 4.5 6"/></svg><span><span data-i18n>Players</span></span></button>
+                <button id="btnManageAdmins" class="btn btn-ghost"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6Z"/></svg><span><span data-i18n>Admins</span></span></button>
+              </div>
+            </header>
+
+            <div class="chips-row">
+              <div class="chip-group">
+                <span class="chip-label"><span data-i18n>Players:</span></span>
+                <span id="participantChips" class="chips"></span>
+              </div>
+              <div class="chip-group">
+                <span class="chip-label"><span data-i18n>Admins in charge:</span></span>
+                <span id="adminChips" class="chips"></span>
+              </div>
+            </div>
+
+            <div id="thread" class="thread"></div>
+
+            <form id="replyForm" class="reply-form">
+              <input id="replyInput" type="text" maxlength="1000" placeholder="Type your message..." autocomplete="off" data-i18n-placeholder="Type your message...">
+              <button type="submit" class="btn btn-accent"><span data-i18n>Send</span></button>
+            </form>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="tablet-home-bar"></div>
+  </div>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop hidden">
+
+  <div id="modalNew" class="modal hidden">
+    <h3><span data-i18n>New ticket</span></h3>
+    <label><span data-i18n>Title</span></label>
+    <input id="newTitle" type="text" maxlength="120">
+    <div class="two-col">
+      <div>
+        <label><span data-i18n>Category</span></label>
+        <select id="newCategory" class="select"></select>
+      </div>
+      <div>
+        <label><span data-i18n>Priority</span></label>
+        <select id="newPriority" class="select"></select>
+      </div>
+    </div>
+    <label><span data-i18n>Description</span></label>
+    <textarea id="newMessage" maxlength="1000" rows="5"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close><span data-i18n>Dismiss</span></button>
+      <button id="btnSubmitNew" class="btn btn-accent"><span data-i18n>Submit ticket</span></button>
+    </div>
+  </div>
+
+  <div id="modalFromReport" class="modal hidden">
+    <h3><span data-i18n>Create ticket from report</span></h3>
+    <div id="reportList" class="pick-list"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close><span data-i18n>Close</span></button>
+    </div>
+  </div>
+
+  <div id="modalPlayers" class="modal hidden">
+    <h3><span data-i18n>Manage ticket players</span></h3>
+    <div class="search-row">
+      <input id="playerSearch" type="text" placeholder="Search by player name or ID..." data-i18n-placeholder="Search by player name or ID...">
+    </div>
+    <div id="playerResults" class="pick-list"></div>
+    <h4><span data-i18n>Players in this ticket</span></h4>
+    <div id="playerCurrent" class="pick-list"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close><span data-i18n>Close</span></button>
+    </div>
+  </div>
+
+  <div id="modalAdmins" class="modal hidden">
+    <h3><span data-i18n>Manage ticket admins</span></h3>
+    <div id="adminOnlineList" class="pick-list"></div>
+    <h4><span data-i18n>Admins in charge of this ticket</span></h4>
+    <div id="adminCurrent" class="pick-list"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close><span data-i18n>Close</span></button>
+    </div>
+  </div>
+
+  <div id="modalReportView" class="modal hidden">
+    <h3><span data-i18n>Source report</span></h3>
+    <div id="reportViewBody" class="report-view-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close><span data-i18n>Close</span></button>
+    </div>
+  </div>
+
+  <div id="modalConfirmClose" class="modal modal-sm hidden">
+    <h3><svg class="icon-svg icon-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 22 20H2Z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".2" fill="currentColor"/></svg><span><span data-i18n>Close ticket</span></span></h3>
+    <p class="confirm-text"><span data-i18n>This ticket will be closed and will no longer appear in the "Open" queue. Are you sure?</span><br>
+      <span class="dim"><span data-i18n>Only an admin can close a ticket; tickets never close on their own.</span></span></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close><span data-i18n>Dismiss</span></button>
+      <button id="btnConfirmClose" class="btn btn-danger-solid"><span data-i18n>Yes, close it</span></button>
+    </div>
+  </div>
+
+</div>
+
+<div id="toastHost" class="toast-host"></div>
+
+<script src="js/app.js">
+</script>
+<script src="../theme/unique.js">
+</script>
+</body>
+</html>

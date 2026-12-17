@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unique RP — Report</title>
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/theme.css?v=1">
+<link rel="stylesheet" href="../vendor/css/fa.min.css">
+<link rel="stylesheet" href="../theme/fa6-compat.css">
+<link rel="stylesheet" href="../theme/unique.css">
+<link rel="stylesheet" href="../theme/aurora.css">
+<link rel="stylesheet" href="../theme/aurora-report.css">
+</head>
+<body tabindex="-1" class="uqr">
+
+<section id="userPanel" class="stage hidden" aria-hidden="true">
+  <div class="shell shell--user">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name" id="brandNameUser">Unique RP</span>
+        <span class="brand__sep">/</span>
+        <span class="brand__sub"><span data-i18n>Reports & tickets</span></span>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab is-on" data-view="compose" id="tabCompose" role="tab">
+          <i class="fa-solid fa-flag"></i> <span class="tab__t" data-i18n>Report player</span></button>
+        <button class="tab" data-view="mine" id="tabMine" role="tab"><i class="fa-solid fa-headset"></i> <span class="tab__t" data-i18n>My report</span> <span class="dot dot--unread" id="userUnread" hidden></span></button>
+        <button class="tab tab--ticket" data-view="ticket" role="tab">
+          <i class="fa-solid fa-ticket-alt"></i> <span class="tab__t" data-i18n>Ticket</span></button>
+        <button class="tab" data-view="board" role="tab"><i class="fa-solid fa-ranking-star"></i> <span class="tab__t" data-i18n>Top admins</span></button>
+      </nav>
+      <button class="iconbtn" id="userClose" title="Close (Esc)" data-i18n-title="Close (Esc)"><i class="fa-solid fa-xmark"></i></button>
+    </header>
+
+    <header class="pagehead">
+      <div class="pagehead__title"><h1 id="userTitle"></h1><small id="userSub"></small></div>
+      <span class="pagehead__sp"></span>
+      <span class="livepill" title="Live"><i></i><span data-i18n>Live</span></span>
+      <button class="kbdhint" type="button" data-uq-help title="Keyboard shortcuts"><kbd>?</kbd><span data-i18n>Shortcuts</span></button>
+    </header>
+
+    <main class="body" id="userBody"></main>
+
+    <footer class="footbar">
+      <button class="linkbtn" id="siteLinkUser"><i class="fa-solid fa-link"></i> <span>arshiahub.ir</span></button>
+    </footer>
+  </div>
+</section>
+
+<section id="adminPanel" class="stage hidden" aria-hidden="true">
+  <div class="shell shell--admin">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark brand__mark--admin" aria-hidden="true"></span>
+        <span class="brand__name" id="brandNameAdmin">Unique RP</span>
+        <span class="brand__sep">/</span>
+        <span class="brand__sub"><span data-i18n>Admin desk</span></span>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab is-on" data-view="queue" role="tab">
+          <i class="fa-solid fa-inbox"></i> <span class="tab__t" data-i18n>Queue</span> <span class="pill pill--count" id="queueCount">0</span>
+        </button>
+        <button class="tab" data-view="active" role="tab">
+          <i class="fa-solid fa-headset"></i> <span class="tab__t" data-i18n>My report</span> <span class="dot dot--unread" id="adminUnread" hidden></span>
+        </button>
+        <button class="tab" data-view="stats" role="tab"><i class="fa-solid fa-chart-line"></i> <span class="tab__t" data-i18n>Stats</span></button>
+        <button class="tab" data-view="archive" role="tab"><i class="fa-solid fa-box-archive"></i> <span class="tab__t" data-i18n>Archive</span></button>
+        <button class="tab" data-view="audit" role="tab" id="tabAudit"><i class="fa-solid fa-clock-rotate-left"></i> <span class="tab__t" data-i18n>Activity</span></button>
+        <button class="tab tab--ticket" data-view="tickets" role="tab">
+          <i class="fa-solid fa-ticket-alt"></i> <span class="tab__t" data-i18n>Tickets</span></button>
+      </nav>
+      <button class="iconbtn" id="adminClose" title="Close (Esc)" data-i18n-title="Close (Esc)"><i class="fa-solid fa-xmark"></i></button>
+    </header>
+
+    <header class="pagehead">
+      <div class="pagehead__title"><h1 id="adminTitle"></h1><small id="adminSub"></small></div>
+      <span class="pagehead__sp"></span>
+      <span class="livepill" title="Live"><i></i><span data-i18n>Live</span></span>
+      <button class="kbdhint" type="button" data-uq-help title="Keyboard shortcuts"><kbd>?</kbd><span data-i18n>Shortcuts</span></button>
+    </header>
+
+    <div class="pressure" id="pressureBar"></div>
+    <main class="body" id="adminBody"></main>
+
+    <footer class="footbar">
+      <button class="linkbtn" id="siteLinkAdmin"><i class="fa-solid fa-link"></i> <span>arshiahub.ir</span></button>
+    </footer>
+  </div>
+</section>
+
+<section id="ratePanel" class="stage stage--center hidden" aria-hidden="true">
+  <div class="ratecard">
+    <h2 class="ratecard__title"><span data-i18n>How was the service?</span></h2>
+    <p class="ratecard__sub" id="rateAdminName"></p>
+    <div class="stars" id="rateStars" role="radiogroup" aria-label="Rating" data-i18n-aria-label="Rating">
+      <button class="star" data-v="1" aria-label="1 star" data-i18n-aria-label="1 star"><i class="fa-solid fa-star"></i></button>
+      <button class="star" data-v="2" aria-label="2 stars" data-i18n-aria-label="2 stars"><i class="fa-solid fa-star"></i></button>
+      <button class="star" data-v="3" aria-label="3 stars" data-i18n-aria-label="3 stars"><i class="fa-solid fa-star"></i></button>
+      <button class="star" data-v="4" aria-label="4 stars" data-i18n-aria-label="4 stars"><i class="fa-solid fa-star"></i></button>
+      <button class="star" data-v="5" aria-label="5 stars" data-i18n-aria-label="5 stars"><i class="fa-solid fa-star"></i></button>
+    </div>
+    <p class="ratecard__hint" id="rateHint"><span data-i18n>Pick a rating</span></p>
+    <div class="ratecard__row">
+      <button class="btn btn--ghost" id="rateSkip"><span data-i18n>Later</span></button>
+      <button class="btn btn--go" id="rateSend" disabled><span data-i18n>Submit rating</span></button>
+    </div>
+  </div>
+</section>
+
+<div id="toastHost" class="toasts" aria-live="polite"></div>
+
+<script src="./js/script.js">
+</script>
+<script src="../theme/unique.js">
+</script>
+</body>
+</html>

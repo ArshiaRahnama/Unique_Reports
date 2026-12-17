@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Unique Reports - Aurora design layer (v1.2.0)
+   Loaded after unique.css. Everything is token driven: themes, accents,
+   density, radius, glow, background and font scale are html[data-uq-*]
+   attributes written by theme/unique.js.
+   ========================================================================== */
+
+:root {
+  --uq-rail-w: 84px;
+  --uq-fz: 1;
+  --uq-w: 1240px;
+  --uq-h: 780px;
+  --uq-glow-a: .16;
+  --uq-aurora-a: .22;
+  --uq-surface: rgba(255,255,255,.035);
+  --uq-surface-2: rgba(255,255,255,.06);
+  --uq-hair: rgba(255,255,255,.085);
+  --uq-shell-a: #10131B;
+  --uq-shell-b: #07080C;
+  --uq-aur-1: var(--accent-rgb);
+  --uq-aur-2: 90,167,255;
+  --uq-aur-3: 167,139,250;
+  --uq-bubble-them: rgba(255,255,255,.06);
+}
+
+/* ---------- themes ---------------------------------------------------- */
+html[data-uq-theme="midnight"] {
+  --uq-bg-0:#050914; --uq-bg-1:#0A1020; --uq-bg-2:#101932; --uq-bg-3:#18233F;
+  --uq-shell-a:#0F1730; --uq-shell-b:#060A18;
+  --uq-line:rgba(150,180,255,.10); --uq-line-2:rgba(150,180,255,.20);
+  --uq-text:#EEF3FF; --uq-text-2:#BFCBE6; --uq-muted:#8795B5;
+  --uq-aur-2:56,189,248; --uq-aur-3:129,140,248;
+  --uq-surface:rgba(150,180,255,.05); --uq-surface-2:rgba(150,180,255,.09);
+  --uq-hair:rgba(150,180,255,.14);
+  --uq-bubble-them:rgba(150,180,255,.09);
+}
+html[data-uq-theme="graphite"] {
+  --uq-bg-0:#000; --uq-bg-1:#0B0B0D; --uq-bg-2:#131316; --uq-bg-3:#1B1B20;
+  --uq-shell-a:#111114; --uq-shell-b:#050506;
+  --uq-line:rgba(255,255,255,.07); --uq-line-2:rgba(255,255,255,.13);
+  --uq-text:#F2F2F4; --uq-text-2:#C4C4CA; --uq-muted:#8C8C96;
+  --uq-aurora-a:.07; --uq-glow-a:.07;
+  --uq-aur-2:140,140,150; --uq-aur-3:90,90,100;
+}
+html[data-uq-theme="plum"] {
+  --uq-bg-0:#0B0613; --uq-bg-1:#120B1E; --uq-bg-2:#1B1130; --uq-bg-3:#26183F;
+  --uq-shell-a:#1A1029; --uq-shell-b:#0A0612;
+  --uq-line:rgba(210,170,255,.10); --uq-line-2:rgba(210,170,255,.20);
+  --uq-text:#F6EFFF; --uq-text-2:#D2C4EA; --uq-muted:#9A88B8;
+  --uq-aur-2:236,72,153; --uq-aur-3:99,102,241;
+  --uq-surface:rgba(210,170,255,.05); --uq-surface-2:rgba(210,170,255,.09);
+  --uq-hair:rgba(210,170,255,.14);
+  --uq-bubble-them:rgba(210,170,255,.09);
+}
+
+/* ---------- user-tunable switches ------------------------------------- */
+html[data-uq-glow="off"]    { --uq-glow-a: 0; --uq-aurora-a: .06; }
+html[data-uq-glow="strong"] { --uq-glow-a: .30; --uq-aurora-a: .38; }
+html[data-uq-font="sm"] { --uq-fz: .92; }
+html[data-uq-font="lg"] { --uq-fz: 1.1; }
+html[data-uq-size="compact"]  { --uq-w: 1060px; --uq-h: 680px; }
+html[data-uq-size="large"]    { --uq-w: 1480px; --uq-h: 880px; }
+html[data-uq-rail="icons"]    { --uq-rail-w: 68px; }
+html[data-uq-rail="icons"] .tab .tab__t,
+html[data-uq-rail="icons"] .rail__lbl { display: none; }
+html[data-uq-time="off"] .msg__t { display: none; }
+html[data-uq-bubble="soft"] .msg--me .msg__body {
+  background: rgba(var(--accent-rgb),.16); color: var(--uq-text); font-weight: 500;
+  border: 1px solid rgba(var(--accent-rgb),.35); box-shadow: none;
+}
+html[data-uq-bubble="outline"] .msg--me .msg__body {
+  background: transparent; color: var(--accent-2); font-weight: 600;
+  border: 1.5px solid rgba(var(--accent-rgb),.7); box-shadow: none;
+}
+html[data-uq-bubble="outline"] .msg--them .msg__body { background: transparent; }
+
+/* ---------- settings + shortcuts overlays (unique.js) ------------------ */
+.uq-set { width: min(640px, 94vw) !important; padding: 0 !important; overflow: hidden !important; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--uq-bg-2), var(--uq-bg-1)) !important; }
+.uq-set__head { padding: 22px 24px 14px; }
+.uq-set__head h3 { font-size: 20px !important; }
+.uq-set__nav { display: flex; gap: 4px; padding: 0 24px; border-bottom: 1px solid var(--uq-line); }
+.uq-set__nav button { position: relative; padding: 10px 14px; font-size: 12.5px; font-weight: 700; color: var(--uq-muted); border-radius: 10px 10px 0 0; }
+.uq-set__nav button:hover { color: var(--uq-text); }
+.uq-set__nav button[aria-selected="true"] { color: var(--accent-2); }
+.uq-set__nav button[aria-selected="true"]::after { content: ""; position: absolute; inset-inline: 10px; bottom: -1px; height: 2px; background: var(--uq-grad); border-radius: 2px; box-shadow: 0 0 10px rgba(var(--accent-rgb),.8); }
+.uq-set__pane { display: none; padding: 18px 24px 4px; max-height: min(52vh, 440px); overflow-y: auto; }
+.uq-set__pane.is-on { display: block; animation: uqPop .2s var(--uq-ease) both; }
+.uq-set__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+.uq-set__cols .row.wide { grid-column: 1 / -1; }
+.uq-set .foot { margin: 0 !important; padding: 14px 24px !important; background: rgba(0,0,0,.25); }
+.uq-themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.uq-theme { padding: 0; border-radius: 14px; border: 2px solid transparent; overflow: hidden; background: none; text-align: center; color: var(--uq-text-2); font: 700 11px 'Vazirmatn', sans-serif; }
+.uq-theme i { display: block; height: 52px; background: var(--prev); border: 1px solid var(--uq-line-2); border-radius: 12px 12px 0 0; position: relative; }
+.uq-theme i::after { content: ""; position: absolute; inset-inline-start: 10px; top: 10px; width: 26px; height: 6px; border-radius: 3px; background: var(--accent); box-shadow: 0 10px 0 -1px rgba(255,255,255,.18), 0 20px 0 -1px rgba(255,255,255,.1); }
+.uq-theme span { display: block; padding: 7px 4px; background: var(--uq-surface-2); border-radius: 0 0 12px 12px; }
+.uq-theme[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 20px rgba(var(--accent-rgb),.4); }
+.uq-custom { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: 6px; font-size: 11px; color: var(--uq-muted); }
+.uq-custom input { width: 34px; height: 34px; padding: 0; border: 2px solid var(--uq-line-2); border-radius: 50%; background: none; cursor: pointer; }
+.uq-custom input::-webkit-color-swatch-wrapper { padding: 0; } .uq-custom input::-webkit-color-swatch { border: 0; border-radius: 50%; }
+.uq-range { display: flex; align-items: center; gap: 10px; }
+.uq-range input[type=range] { flex: 1; accent-color: var(--accent); }
+.uq-range output { min-width: 34px; text-align: end; font: 700 11px var(--font-mono); color: var(--uq-text-2); }
+.uq-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--uq-line); font-size: 12.5px; color: var(--uq-text-2); }
+.uq-switch small { display: block; color: var(--uq-muted); font-size: 11px; margin-top: 2px; }
+.uq-switch button { position: relative; flex: none; width: 42px; height: 24px; border-radius: 99px; background: rgba(255,255,255,.12); transition: background .2s; }
+.uq-switch button::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s var(--uq-ease); box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+.uq-switch button[aria-checked="true"] { background: var(--uq-grad); }
+.uq-switch button[aria-checked="true"]::after { transform: translateX(18px); }
+[dir="rtl"] .uq-switch button[aria-checked="true"]::after { transform: translateX(-18px); }
+.uq-io { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.uq-io button { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--uq-line-2); background: var(--uq-surface); font-size: 12px; font-weight: 700; color: var(--uq-text-2); }
+.uq-io button:hover { color: var(--accent-2); border-color: rgba(var(--accent-rgb),.5); }
+.uq-io textarea { width: 100%; margin-top: 10px; min-height: 84px; padding: 10px; border-radius: 12px; border: 1px solid var(--uq-line-2); background: rgba(0,0,0,.35); color: var(--uq-text); font: 11px var(--font-mono); resize: vertical; }
+.uq-help .uq-set__pane { display: block; max-height: none; }
+.uq-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; }
+.uq-keys div { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12.5px; color: var(--uq-text-2); padding: 6px 0; border-bottom: 1px solid var(--uq-line); }
+.uq-keys span { display: flex; gap: 4px; }
+
+
+/* Persian / RTL: never letter-space joined script */
+[dir="rtl"] .uq-set label, [dir="rtl"] .uq-set .row label, [dir="rtl"] .card__title, [dir="rtl"] .board__row--head {
+  letter-spacing: 0 !important; text-transform: none !important; font-family: inherit !important;
+}
