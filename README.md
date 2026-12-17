@@ -72,7 +72,7 @@ ESX · QBCore · multi-language · Aurora UI · activity log
 3. Add to `server.cfg` (after oxmysql and your framework):
    ```cfg
    ensure oxmysql
-   ensure es_extended    # or qb-core
+   ensure es_extended or essentialmode   # or qb-core
    ensure Unique_Reports
    ```
 4. Open `config/shared.lua` and set at least `Locale`, `ServerName` and `GroupLevels`.
